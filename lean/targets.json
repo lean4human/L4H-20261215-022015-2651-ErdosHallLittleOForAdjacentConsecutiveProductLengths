@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a7de1e9dd56445fa6c55eceac59fcaee1cefd0232210235c6b0a3756a3bc3769",
-      "source": {
-        "revision": "4b29f26afc683c487ba85bb6c717112ba7c24527",
-        "path": "README.md",
-        "sha256": "e7ae4fb2693cfbd1a935a50c75318bc849a1e4e18a124a65a5ae7bbc8bff9720",
-        "authors": [
-          "Paul Erdős",
-          "Richard R. Hall"
-        ],
-        "locator": "第 2 节，印本第 481 页，式 (3) 及随后提及长度二的一句。",
-        "prior_credit": "Erdős 和 Hall 提出逐级小 o 问题。Colin Snyder 证明任一固定长度至少为二时的完整公式。Will Blair 托管和核查固定 Lean 文件。"
-      },
       "reading": {
         "en": {
           "statement": "For positive integers $k,n$, let $t_k(n)$ be the least positive integer $m$ for which\n$$\nn\\mid\\prod_{j=0}^{k-1}(m+j).\n$$\n\nFor a real cutoff $x\\ge 1$, write $S_k(x)=\\sum_{1\\le n\\le x}t_k(n)$, with integer $n$.\n\nFor every fixed integer $k\\ge 2$, is it true that\n$$\nS_{k+1}(x)=o\\!\\left(S_k(x)\\right)\n\\quad(x\\to+\\infty)?\n$$",
@@ -36,7 +23,44 @@
           "title": "埃尔德什–霍尔关于相邻长度的连续整数乘积最小起点总和的小 o 问题（E394）",
           "value": "它给出每个固定长度下，相邻两级的最小起点总和之间的渐近分离。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "长度二直接纳入，长度一由原刊定理 3 处理。x=1 的和含 n=1，非整数截点按自然数下取整处理。",
+        "correspondence": {
+          "conclusion": "对任一固定 k≥2，S_{k+1} 相对 S_k 为小 o，方向和式（3）一致。",
+          "correspondence": "如果将式（3）按全文的正长度域读到 i=1，定理 3 给 S₂=o(x²)，且 S₁∼x²/2，故 i=1 已成立。冻结命题给出其余全部长度，证明或否证均回答式（3）。",
+          "definitions": "原刊最小正起点及有限连续积对应 Target.lean 第 6–7 行，实数闭截点和对应第 9–10 行。",
+          "hypotheses": "量词涵盖所有固定整数 k≥2，每个长度分别在正无穷处取极限。整数截点与实数截点经下取整给出同一尾部比较。",
+          "reviewer": "site-review-qnh-yoeiymXXTQAromPU0rA6Sx3Q8tPBuu9rEVC3cc8",
+          "scope": "核读印本、冻结稿、管理投影与固定公开声明，沿同版 KaTeX 输出核对两语公式，并复算阶乘例以校勘同页印本。",
+          "source_statement": "ErHa78 第 2 节印本第 481 页（PDF 第 3 页）在式（3）引入相邻长度小 o 提问，紧接原句 “We have not even proved (3) for i = 2.”。"
+        },
+        "dependencies": "原刊定理 3 用于核对长度一。冻结目标的语义来自 Mathlib 的有限积、有限和、自然数下取整和小 o。Snyder 固定证明在相同定义下覆盖完整目标。",
+        "domains": "起点与整除数取正整数，乘积长度是受下界约束的自然数，求和按整数 n 进行，截点和小 o 比较在实数域。",
+        "evidence": {
+          "audit_sha256": "5e2b94458f0aa7808058914982f156ef7aaeb5067f5aa51787053ef932a86d70",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d672380aefaca9795f5bd75cf80114e4d869625a85d3d23f50b9dd763ef976f2"
+        },
+        "nonvacuity": "m=n 见证每个实际最小起点存在。每个 t_k(n)≥1，所以 x≥1 时作基准的和始终严格为正。",
+        "preparer": "site-publication-4b29f26afc683c487ba85bb6c717112ba7c24527",
+        "reviewer": "site-review-qnh-yoeiymXXTQAromPU0rA6Sx3Q8tPBuu9rEVC3cc8",
+        "source_sha256": "e7ae4fb2693cfbd1a935a50c75318bc849a1e4e18a124a65a5ae7bbc8bff9720",
+        "target_digest": "a7de1e9dd56445fa6c55eceac59fcaee1cefd0232210235c6b0a3756a3bc3769"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Richard R. Hall"
+        ],
+        "locator": "第 2 节，印本第 481 页，式 (3) 及随后提及长度二的一句。",
+        "path": "README.md",
+        "prior_credit": "Erdős 和 Hall 提出逐级小 o 问题。Colin Snyder 证明任一固定长度至少为二时的完整公式。Will Blair 托管和核查固定 Lean 文件。",
+        "revision": "4b29f26afc683c487ba85bb6c717112ba7c24527",
+        "sha256": "e7ae4fb2693cfbd1a935a50c75318bc849a1e4e18a124a65a5ae7bbc8bff9720"
+      },
+      "state": "ready",
+      "target_digest": "a7de1e9dd56445fa6c55eceac59fcaee1cefd0232210235c6b0a3756a3bc3769"
     }
   }
 }
