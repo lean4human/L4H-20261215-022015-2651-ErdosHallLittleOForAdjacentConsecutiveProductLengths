@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 时 m=1 可行且最小。k=1 时乘积为 m，故 t₁(n)=n。",
+      "clause": "positive-start-en",
+      "conclusion": "原刊的整除关系 n∣m(m+1)…(m+k−1) 与 Lean 的自然数整除逐项一致。",
+      "definitions": "Finset.range k 正好遍历 j=0,…,k−1，乘积从 m 到 m+k−1。",
+      "dependencies": "Target.lean 第 6–7 行使用 Mathlib 的自然数 sInf、整除与有限积。",
+      "hypotheses": "0 < m 明写在 sInf 的集合条件里。目标通过长度下界和求和域保证 k、n 为正。",
+      "nonvacuity": "m=n 可行，因为 k≥1 时 j=0 对应的首因子恰为 n，因此最小值存在。",
+      "quantifiers": "任取正文中的正整数 k、n，在全部正自然数起点 m 中取最小值。",
+      "scope_and_credit": "英文稿第 5–8 行对应 Erdős 与 Hall 印本第 481 页开头的 t_k 定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若开放 m=0，则 k≥1 时每个 n 都整除乘积 0。中文的正起点保留了原问题。",
+      "clause": "positive-start-zh",
+      "conclusion": "自然数 sInf 在有可行起点时给出中文所说的最小正起点 t_k(n)。",
+      "definitions": "range k 含 0 至 k−1。对这些 j 取 m+j 的有限积与中文显示的乘积一致。",
+      "dependencies": "Target.lean 第 6–7 行使用自然数序及 Icc 求和定义所调用的 t_k。",
+      "hypotheses": "最小正整数明确排除 0。实际进入相邻两级比较的长度及求和参数分别至少为 2 和 1。",
+      "nonvacuity": "m=n 满足整除条件。每个实际求和项都是定义良好的正整数。",
+      "quantifiers": "对正文给出的任意正整数 k、n，按所有满足整除条件的正整数 m 取最小值。",
+      "scope_and_credit": "中文稿第 42–45 行与 ErHa78 第 481 页的原定义一致，署名为 Erdős 与 Hall。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "整数截点包括末项，截点在两个整数之间时保留较小整数对应的和。",
+      "clause": "real-cutoff-en",
+      "conclusion": "对每个 x≥1，Lean 实数和与正文的 S_k(x) 逐项相等。",
+      "definitions": "Icc 1 ⌊x⌋₊ 与正文的闭区间在 x≥1 上索引完全相同，求和前把 t_k(n) 转为实数。",
+      "dependencies": "Target.lean 第 9–10 行使用 Mathlib 的自然数下取整和 Finset.Icc。",
+      "hypotheses": "正文从 x≥1 起定义，Lean 函数在整个实轴有值。atTop 只依赖最终尾部。",
+      "nonvacuity": "x≥1 时至少有 n=1 项，且每项至少为 1，因此 S_k(x)≥⌊x⌋≥1。",
+      "quantifiers": "每次求和固定一个 k，截点 x 取实数，索引 n 遍历 1≤n≤x 的所有整数。",
+      "scope_and_credit": "英文稿第 10 行展开 ErHa78 式（3）的求和记号，整数与实数截点的表述等价。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=1 时 S_k(1)=1，x 向下跨过整数时恰去掉该整数的对应项。",
+      "clause": "real-cutoff-zh",
+      "conclusion": "同一自然数下界和同一实数截点产生相同的 S_k，含每个整数截点。",
+      "definitions": "中文所写 1≤n≤x 对整数 n 等价于 1≤n≤⌊x⌋₊，与 Lean 的索引完全相同。",
+      "dependencies": "Target.lean 第 9–10 行用 Icc、Nat 下取整和自然数到实数的转换。",
+      "hypotheses": "x≥1 保证下取整无需截负。Lean 在 x<1 的空和只扩展了定义域。",
+      "nonvacuity": "x≥1 时至少保留 t_k(1)=1，逐项正性还保证和至少等于整数索引的个数。",
+      "quantifiers": "x 是任意不小于 1 的实数截点。对每个固定的 k 汇总区间内的全部整数 n。",
+      "scope_and_credit": "中文稿第 47 行对照 Erdős 与 Hall 印本第 481 页式（3）的两个求和号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "纳入 k=2。k=1 时 S₁(x)=⌊x⌋(⌊x⌋+1)/2，而定理 3 已得 S₂=o(x²)。",
+      "clause": "adjacent-limit-en",
+      "conclusion": "被比较的量是分子 S_{k+1} 和分母 S_k，冻结命题保留原式的比较方向与小 o。",
+      "definitions": "在 atTop 的小 o 等价于 S_{k+1}(x)/S_k(x) 随实数 x→+∞ 趋于零。",
+      "dependencies": "Target.lean 第 12–14 行依赖 Mathlib 的实数 atTop 和 Asymptotics.IsLittleO。",
+      "hypotheses": "唯一长度下界为 k≥2，无额外算术前提。若把印本式（3）读到 i=1，定理 3 已给出该级。",
+      "nonvacuity": "S_k(x)≥⌊x⌋ 对 x≥1 成立，因此极限等价于有正分母的比值极限。",
+      "quantifiers": "对所有固定的自然数 k≥2 和每个 ε>0，存在可依赖 k、ε 的阈值，此后每个实数 x 都满足估计。",
+      "scope_and_credit": "英文稿第 12–16、24 行对应印本式（3）。Snyder 的固定声明给出肯定方向。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若从所有正 i 阅读原式，i=1 由定理 3 和 t₁(n)=n 已解决，其他级恰为目标全称域。",
+      "clause": "adjacent-limit-zh",
+      "conclusion": "肯定方向给出每一级比较。否定命题则给出一个 k≥2 使该级的小 o 比较失败。",
+      "definitions": "Lean 的 =o[atTop] 对每个正误差提供最终界，等同于中文所述的小 o 比较。",
+      "dependencies": "Target.lean 第 12–14 行将两组有限和接入实数在 atTop 的小 o 关系。",
+      "hypotheses": "没有 k 与 x 同时变化的前提。式（3）紧接一句指出作者当时连 i=2 尚未证出。",
+      "nonvacuity": "对 x≥1 的每个长度都有正的比较基准，故可以逐级使用正分母比值。",
+      "quantifiers": "先任取一个固定 k≥2，再让实数截点趋于正无穷。阈值可以随长度和误差而变。",
+      "scope_and_credit": "中文稿第 49–53、57 行对应 ErHa78 式（3）。Snyder 的证明由 Blair 托管和核查。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d672380aefaca9795f5bd75cf80114e4d869625a85d3d23f50b9dd763ef976f2",
+  "repository": "lean4human/L4H-20261215-022015-2651-ErdosHallLittleOForAdjacentConsecutiveProductLengths",
+  "reviewer_operation": "site-review-qnh-yoeiymXXTQAromPU0rA6Sx3Q8tPBuu9rEVC3cc8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印本第 481 页式（3）询问两个相邻长度的累计和在无穷远的比较。正起点、乘积长度、两条求和界、分子分母和小 o 的序均由六条双语子句逐字关联到固定 Lean。定理 3 已覆盖可能纳入的 i=1，所以审定目标及其否定分别给出完整问句的肯定和否定答案。管理详情 revision 3 的出处、标签和固定先前解答均与该范围一致。",
+  "source_digest": "e7ae4fb2693cfbd1a935a50c75318bc849a1e4e18a124a65a5ae7bbc8bff9720",
+  "target_id": "proposition"
+}
